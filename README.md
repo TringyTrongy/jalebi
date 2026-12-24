@@ -8,17 +8,17 @@ Move your hand slowly while pouring batter, and the thread curls into loops. You
 
 ## What decides the pattern
 
-Only the speed of the hand, compared with the speed of the falling batter. On a straight line this page gives:
+Mostly the speed of the hand, compared with the speed of the falling batter. Curves and the start of the pour matter too. On a straight line this page gives:
 
 | Hand speed | What you get |
 |---|---|
 | 10% | stacked coils |
-| 30% | loops on one side |
+| 25% | loops on one side |
 | 45% | loops that take turns, left and right |
-| 90% | waves |
+| 97% | waves |
 | 108% | a straight line |
 
-Between 50% and 85% it depends on how the pour started, and different patterns can appear at the same speed.
+I tried 24 starts at each speed. Up to 28% they all loop on one side, and from 32% to 52% they all take turns. Around 30%, and from about 55% to 95%, the result depends on how the pour started.
 
 ## How it works
 
@@ -31,7 +31,7 @@ The loops come from the geometric model in [Liquid ropes: a geometrical model fo
 ## What is made up
 
 - In the paper the belt moves in a straight line. Here the hand moves and may turn corners, which the model was not tested for.
-- If the hand is faster than the batter, the thread is stretched thin until it keeps up. A stretched thread also pulls itself towards the hand. The amount of batter stays right, but the stretching rule is mine.
+- If the hand is faster than the batter, the thread is stretched thin until it keeps up. A stretched thread also pulls itself towards the hand. At a steady speed the amount of batter stays right, but the stretching rule is mine.
 - Loops lie flat. They do not pile up, stick or sag.
 - The frying is a colour that changes with time. No bubbles, no fermentation, no oil.
 - Your hand is smoothed over about 70 ms while you pour.
