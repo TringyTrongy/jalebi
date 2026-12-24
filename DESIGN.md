@@ -153,7 +153,7 @@ The first screen is at least `max(100svh, 43rem)` tall. The pan fills the right 
 
 At 820px and below it stacks: title, then the pan (height `min(100vw, 62svh)`, with 2rem margins so there is room to scroll past it), then the rest of the column.
 
-In the reading panel, prose centres in 40rem and the speed ladder widens to 64rem. Each ladder row is a 13rem caption beside a 5.5rem-tall strip; on narrow screens the caption sits above a 4.4rem strip. Headings have 3.2rem above and 0.7rem below.
+In the reading panel, prose centres in 40rem and the speed ladder widens to 64rem. Each ladder row is a 15rem caption beside a 5.5rem-tall strip; on narrow screens the caption sits above a 4.4rem strip. Headings have 3.2rem above and 0.7rem below.
 
 ## Elevation & Depth
 
