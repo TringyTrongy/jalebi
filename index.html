@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The jalebi draws itself</title>
+<meta name="description" content="Pour a thread of batter. The loops come from the batter, not from your hand."><meta name="theme-color" content="#c4125f">
+<meta property="og:title" content="The jalebi draws itself"><meta property="og:description" content="Pour a thread of batter. The loops come from the batter, not from your hand."><meta property="og:image" content="https://tringytrongy.github.io/jalebi/media/card.png"><meta property="og:url" content="https://tringytrongy.github.io/jalebi/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg"><link rel="preload" href="fonts/modak.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<section class="shop">
+<canvas id="pan" role="img" aria-label="Orange jalebi, poured as one long thread that curls into loops"></canvas>
+<div class="side">
+<h1>The jalebi draws itself</h1>
+<p>Move your hand slowly and the batter curls into loops. Nobody draws those. Press and drag to pour your own.</p>
+<label><span>Hand speed <b id="sv"></b></span><input id="speed" type="range" min="0.06" max="1.1" step="0.01"><span class="ends"><span>slow</span><span>as fast as the batter</span></span></label>
+<p id="count" role="status"></p><p id="hint" hidden></p>
+<div class="acts"><button type="button" data-shape="jalebi" aria-pressed="true">Spiral</button><button type="button" data-shape="ring" aria-pressed="false">Ring</button><button type="button" data-shape="flower" aria-pressed="false">Flower</button></div>
+<div class="acts"><button type="button" class="main" id="again">Pour again</button><button type="button" id="save">Save picture</button></div>
+<p id="sorry" role="alert" hidden>This page needs WebGL 2 to draw the jalebi, and this browser does not offer it.</p>
+</div></section>
+<article>
+<h2>Only the hand speed changes</h2>
+<p>Here the hand moves in a straight line, from left to right. The number is its speed, compared with the speed of the falling batter.</p>
+<div id="ladder"><figure><figcaption><b>10%</b> stacked coils</figcaption><canvas data-v="0.1" aria-hidden="true"></canvas></figure><figure><figcaption><b>30%</b> loops on one side</figcaption><canvas data-v="0.3" aria-hidden="true"></canvas></figure><figure><figcaption><b>45%</b> loops that take turns</figcaption><canvas data-v="0.45" aria-hidden="true"></canvas></figure><figure><figcaption><b>90%</b> waves</figcaption><canvas data-v="0.9" aria-hidden="true"></canvas></figure><figure><figcaption><b>108%</b> a straight line</figcaption><canvas data-v="1.08" aria-hidden="true"></canvas></figure></div>
+<h2>Why it curls</h2>
+<p>Batter falls faster than a slow hand moves away. The extra has to go somewhere, so the thread bends and lays itself down in circles. Honey does the same on toast.</p>
+<p>Move a little faster and the circles pull apart. Faster still, and they start to swap sides. Close to the speed of the batter there is only a gentle wave, and above it a straight line.</p>
+<p>In 2015, five researchers showed that you do not need to simulate the whole thread to get these patterns. It is enough to know how sharply it bends at the one point where it touches down. That is three short equations, and this page runs them.</p>
+<h2>What is made up</h2>
+<p>The researchers studied a thin thread of thick liquid falling on a moving belt. Here the plate stays still and your hand moves, which is the same thing for a steady hand. When you turn corners, I am trusting the equations further than they were tested.</p>
+<p>The frying is only a colour. If your hand outruns the batter, I stretch the thread until it keeps up. And real jalebi batter ferments, bubbles and floats in hot oil, so please do not take this to your halwai as evidence.</p>
+<footer><p>The equations are from <a href="https://arxiv.org/abs/1410.5382">Liquid ropes: a geometrical model for thin viscous jet instabilities</a>, by Brun, Audoly, Ribe, Eaves and Lister. <a href="https://github.com/TringyTrongy/jalebi">Code, tests and limits, on GitHub</a>.</p></footer>
+</article></main><noscript>This needs JavaScript to pour.</noscript><script type="module" src="src/app.js"></script></body></html>
