@@ -3,11 +3,11 @@ const VS = `#version 300 es
 in vec4 a; in vec4 b; uniform vec3 view; uniform vec2 size, push; uniform float thick; out float u, s; out vec2 n; out float w;
 void main(){ n=a.zw; u=b.x*1.7; s=b.z; w=b.y; vec2 p=a.xy+n*u*thick*b.y+push*thick; vec2 q=(p-view.xy)*view.z/size*2.; gl_Position=vec4(q.x,-q.y,0,1); }`;
 const FS = `#version 300 es
-precision highp float; in float u, s, w; in vec2 n; uniform float now, fry; uniform int pass; uniform vec3 paper; out vec4 o;
+precision highp float; float easeDown(float a, float b, float x){ return 1. - smoothstep(b, a, x); } in float u, s, w; in vec2 n; uniform float now, fry; uniform int pass; uniform vec3 paper; out vec4 o;
 void main(){ float e=abs(u);
- if(pass==0){ float k=smoothstep(1.7,.3,e)*.62; o=vec4(mix(paper,paper*vec3(.42,.2,.42),k),1); return; }
+ if(pass==0){ float k=easeDown(1.7,.3,e)*.62; o=vec4(mix(paper,paper*vec3(.42,.2,.42),k),1); return; }
  float aa=max(fwidth(u),.001); float body=1.-smoothstep(1.-aa,1.+aa,e); vec2 L2=normalize(vec2(-.5,-.75));
- if(e>1.+aa){ float side=dot(n*sign(u),L2); float k=smoothstep(1.7,.9,e)*(.52-.3*side); o=vec4(vec3(.38,.07,.03)*k*0.,k); o.rgb=vec3(.42,.06,.02)*k; return; }
+ if(e>1.+aa){ float side=dot(n*sign(u),L2); float k=easeDown(1.7,.9,e)*(.52-.3*side); o=vec4(vec3(.38,.07,.03)*k*0.,k); o.rgb=vec3(.42,.06,.02)*k; return; }
  float c=clamp(u,-1.,1.), h=sqrt(max(0.,1.-c*c)); vec3 N=vec3(n*c,h), L=normalize(vec3(-.5,-.75,.95)); float age=fry>0.?clamp((now-s)/fry,0.,1.):1.;
  float grain=.5+.5*sin(s*1.7+sin(s*.61)*2.); vec3 raw=vec3(1.,.87,.6), gold=vec3(1.,.64,.1), done=mix(vec3(1.,.47,.015),vec3(.97,.38,.0),grain*.7);
  vec3 col=age<.45?mix(raw,gold,age/.45):mix(gold,done,(age-.45)/.55); float d=max(dot(N,L),0.); vec3 deep=col*vec3(.72,.4,.3);
